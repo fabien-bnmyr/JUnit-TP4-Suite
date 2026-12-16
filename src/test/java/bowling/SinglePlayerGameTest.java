@@ -2,6 +2,7 @@ package bowling;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -80,6 +81,26 @@ class SinglePlayerGameTest {
 		assertEquals(84, partie.score());
 	}
 
+	@Test
+	void testCouvertureCompleteTour() {
+		// 1. Constructeur Tour(int, Tour) avec paramètres invalides
+		Tour suivant = new Tour();
+		assertThrows(IllegalArgumentException.class, () -> new Tour(0, suivant));
+		assertThrows(IllegalArgumentException.class, () -> new Tour(10, suivant));
+		assertThrows(IllegalArgumentException.class, () -> new Tour(1, null));
+
+		// 2. enregistreLancer(int) avec quilles invalides ou somme > 10
+		Tour tour = new Tour(1, suivant);
+		assertThrows(IllegalArgumentException.class, () -> tour.enregistreLancer(-1));
+		assertThrows(IllegalArgumentException.class, () -> tour.enregistreLancer(11));
+
+		tour.enregistreLancer(6);
+		assertThrows(IllegalArgumentException.class, () -> tour.enregistreLancer(5));
+
+		// 3. Méthode toString()
+		org.junit.jupiter.api.Assertions.assertNotNull(tour.toString());
+	}
+
 	// Quelques methodes utilitaires pour faciliter l'écriture des tests
 	private boolean lancerPlusieurs(int n, int quilles) {
 		boolean leTourcontinue = false;
@@ -97,5 +118,7 @@ class SinglePlayerGameTest {
 	private void faireUnStrike() {
 		partie.enregistreLancer(10);
 	}
+
+	
 
 }
